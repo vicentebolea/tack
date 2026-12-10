@@ -1,0 +1,60 @@
+# Spack/HPSF "Frank" cluster CI (gitlab.spack.io). GitHub pull requests are
+# mirrored to GitLab by the github-sync component below, which reports the
+# result back to GitHub as the "Frank CI (GPU)" status. Runner tags are listed
+# at https://gitlab.spack.io/groups/hpsf/-/wikis/supported-tags
+#
+# Both jobs are placeholders: they only show the device the runner gave us.
+
+default:
+  interruptible: true
+
+stages:
+  - build  # the github-sync component's job runs here
+  - test
+
+.common:
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE != "schedule"'
+      when: on_success
+    - when: never
+
+# AMD GPU (ROCm/HIP). x86_64-amdgpu is any AMD GPU on an x86_64 host; narrow it
+# with amd-mi210, gfx90a, gfx942, ... when a test needs a specific part.
+test:frank-rocm:
+  extends: [.common]
+  tags:
+    - x86_64-amdgpu
+  image:
+    name: rocm/dev-ubuntu-24.04:latest
+    pull_policy: always
+  script:
+    - rocminfo | grep -E "Name:|Marketing"
+    - echo "TODO run the HIP tests (uv run pytest packages/tack-core/tests/test_hip.py)"
+
+# NVIDIA GPU (CUDA). x86_64-nvidiagpu is any NVIDIA GPU on an x86_64 host; narrow
+# it with nvidia-a100, nvidia-h100, cuda120, ... when a test needs a specific part.
+test:frank-cuda:
+  extends: [.common]
+  tags:
+    - x86_64-nvidiagpu
+  image:
+    name: nvidia/cuda:12.6.3-devel-ubuntu24.04
+    pull_policy: always
+  script:
+    - nvidia-smi
+    - echo "TODO run the CUDA tests (uv run pytest packages/tack-core/tests/test_cuda.py)"
+
+include:
+  - component: $CI_SERVER_FQDN/dav-sdk/gh-gl-sync/github-sync@~latest
+    inputs:
+      github_project: vicentebolea/tack  # TODO the upstream GitHub project
+      gitlab_repo: git@ssh.gitlab.spack.io:tac/tac.git
+      gitlab_host: https://gitlab.spack.io/
+      gitlab_project: tac/tac
+      status_context: "Frank CI (GPU)"
+      sync_draft_prs: true
+      environment: spackio
+      job_name: github-sync-spack
+    rules:
+      - if: $CI_SERVER_HOST == "gitlab.spack.io"
