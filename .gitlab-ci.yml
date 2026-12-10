@@ -49,9 +49,9 @@ include:
   - component: $CI_SERVER_FQDN/dav-sdk/gh-gl-sync/github-sync@~latest
     inputs:
       github_project: vicentebolea/tack  # TODO the upstream GitHub project
-      gitlab_repo: git@ssh.gitlab.spack.io:TODO/tack.git  # TODO
+      gitlab_repo: git@ssh.gitlab.spack.io:tac/tac.git
       gitlab_host: https://gitlab.spack.io/
-      gitlab_project: TODO/tack  # TODO
+      gitlab_project: tac/tac
       status_context: "Frank CI (GPU)"
       sync_draft_prs: true
       environment: spackio
