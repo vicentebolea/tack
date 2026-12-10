@@ -9,6 +9,7 @@ default:
   interruptible: true
 
 stages:
+  - build  # the github-sync component's job runs here
   - test
 
 .common:
