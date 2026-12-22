@@ -1,0 +1,101 @@
+/* SPDX-FileCopyrightText: Copyright (c) Kitware Inc. */
+/* SPDX-License-Identifier: BSD-3-Clause */
+
+/* The site's look, after NumPy's documentation (the PyData Sphinx theme): a plain
+   header and tab row, set apart from the page by a hairline rather than a colour
+   or a shadow; the sections as dark links, the current one underlined. */
+
+.md-header,
+.md-tabs {
+  box-shadow: none;
+}
+
+.md-tabs {
+  border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+}
+
+.md-tabs__link {
+  margin-top: 0.6rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 0.1rem solid transparent;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.75rem;
+  opacity: 1;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link:focus {
+  color: var(--md-accent-fg-color);
+}
+
+.md-tabs__item--active .md-tabs__link {
+  border-bottom-color: var(--md-accent-fg-color);
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+
+/* The sidebar's groups as NumPy's: bold headings over plain lists. */
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+}
+
+/* Headings dark and solid, as NumPy's, not Material's light grey. */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+
+.md-typeset h1 {
+  font-size: 1.8em;
+}
+
+/* Previous and next on the page's own colour, below a hairline, as NumPy's,
+   not in a dark band. */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-footer-bg-color: var(--md-default-bg-color);
+  --md-footer-bg-color--dark: var(--md-default-bg-color);
+  --md-footer-fg-color: var(--md-default-fg-color);
+  --md-footer-fg-color--light: var(--md-default-fg-color--light);
+  --md-footer-fg-color--lighter: var(--md-default-fg-color--lighter);
+}
+
+.md-footer {
+  border-top: 0.05rem solid var(--md-default-fg-color--lightest);
+}
+
+.md-footer__link:hover .md-footer__title,
+.md-footer__link:focus .md-footer__title {
+  color: var(--md-accent-fg-color);
+}
+
+/* The sail mark a little larger than Material's 1.2rem, which shrinks it to a speck. */
+.md-header__button.md-logo img {
+  height: 1.6rem;
+}
+
+/* The sail mark's colours: its orange for the accent (hover, the current tab's
+   underline) and its teal for links, each deepened on the light scheme and the teal
+   lightened on the dark one, so that text in them keeps its contrast. */
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: #d55a22;
+  --md-accent-fg-color--transparent: rgba(213, 90, 34, 0.1);
+  --md-accent-bg-color: #fff;
+  --md-accent-bg-color--light: rgba(255, 255, 255, 0.7);
+}
+
+[data-md-color-scheme="slate"][data-md-color-accent="custom"] {
+  --md-accent-fg-color: #f5783c;
+  --md-accent-fg-color--transparent: rgba(245, 120, 60, 0.1);
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="white"] {
+  --md-typeset-a-color: #1c727b;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="black"] {
+  --md-typeset-a-color: #4fb3bc;
+}
